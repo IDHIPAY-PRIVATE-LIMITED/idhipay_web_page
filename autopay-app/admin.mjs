@@ -34,7 +34,9 @@ async function showSetup() {
   $('closed-text').textContent = 'The admin panel opens after these two steps in Vercel. Redeploy the site when both are done.';
   $('closed-steps').replaceChildren(
     step(ready.store, 'Add storage', 'In Vercel, open Storage, choose Upstash for Redis (the free plan is enough) and connect it to this project.'),
-    step(ready.password, 'Set the admin password', 'In Settings, Environment Variables, add ', code('ADMIN_PASSWORD'), ' with at least 12 characters.'));
+    ready.password === 'short'
+      ? step(false, 'Make the admin password longer', code('ADMIN_PASSWORD'), ' is in Vercel, but it has fewer than 12 characters. Change its value in Environment Variables.')
+      : step(ready.password === 'ok', 'Set the admin password', 'In Environment Variables, add ', code('ADMIN_PASSWORD'), ' with at least 12 characters.'));
   show('closed');
 }
 $('closed-retry').onclick = open;

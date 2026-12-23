@@ -1,13 +1,13 @@
 // Everything the AutoPay admin panel does. Page: /autopay-admin
 import { hasStore, redis } from './_lib/store.mjs';
 import { json, Problem, serve } from './_lib/http.mjs';
-import { checkPassword, hashPin, hasPassword, ipOf, limit, newPin, passwordMark, signedIn, signIn, signOut } from './_lib/auth.mjs';
+import { checkPassword, hashPin, hasPassword, ipOf, limit, newPin, passwordMark, passwordState, signedIn, signIn, signOut } from './_lib/auth.mjs';
 import { loadSettings, loadTeam, newId, notEnglish, plain, readSettings, saveSettings, saveTeam } from './_lib/settings.mjs';
 import { isOurId, listAutoPays, mode, stopAutoPay } from './_lib/easebuzz.mjs';
 import { addDays, todayIST } from '../autopay-app/dates.mjs';
 
 const COOKIE = 'idh_admin';
-const ready = () => ({ store: hasStore(), password: hasPassword() });
+const ready = () => ({ store: hasStore(), password: passwordState() });
 
 const admin = run => async (body, request) => {
   if (!hasStore() || !hasPassword()) throw new Problem(503, 'setup', 'The admin panel is not set up yet.');

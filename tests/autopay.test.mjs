@@ -77,14 +77,15 @@ test('a team sign-in cannot open the admin panel', async () => {
   assert.equal((await post(adminApi, { action: 'state' }, { cookie: team.replace('idh_team', 'idh_admin') })).status, 401);
 });
 test('nothing opens with a short or missing admin password, or without storage', async () => {
+  const ready = async () => (await adminApi.fetch(new Request(`https://${HOST}/api/admin`))).json();
   process.env.ADMIN_PASSWORD = 'short';
+  assert.deepEqual(await ready(), { store: true, password: 'short' });
   assert.equal((await post(adminApi, { action: 'login', password: 'short' })).status, 503);
   delete process.env.ADMIN_PASSWORD;
   assert.equal((await post(adminApi, { action: 'login', password: '' })).status, 503);
   delete process.env.KV_REST_API_URL;
   assert.equal((await post(teamApi, { action: 'login', phone: '9876543210', pin: '123456' })).status, 503);
-  const status = await (await adminApi.fetch(new Request(`https://${HOST}/api/admin`))).json();
-  assert.deepEqual(status, { store: false, password: false });
+  assert.deepEqual(await ready(), { store: false, password: 'missing' });
 });
 test('other websites cannot post here', async () => {
   for (const origin of ['https://evil.example', 'https://idhipay.com.evil.example', null, 'null'])

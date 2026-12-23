@@ -7,7 +7,12 @@ const same = (a, b) => timingSafeEqual(Buffer.from(sha256(a)), Buffer.from(sha25
 
 /* ---------- admin password (ADMIN_PASSWORD in Vercel) ---------- */
 export const MIN_PASSWORD = 12;
-export const hasPassword = () => env('ADMIN_PASSWORD').length >= MIN_PASSWORD;
+// 'short' is safe to show: nobody can sign in with a short password, so it opens nothing.
+export const passwordState = () => {
+  const { length } = env('ADMIN_PASSWORD');
+  return !length ? 'missing' : length < MIN_PASSWORD ? 'short' : 'ok';
+};
+export const hasPassword = () => passwordState() === 'ok';
 export const checkPassword = input => hasPassword() && same(String(input).trim(), env('ADMIN_PASSWORD'));
 // Changing the password signs every admin out.
 export const passwordMark = () => sha256(`mark:${env('ADMIN_PASSWORD')}`).slice(0, 16);
