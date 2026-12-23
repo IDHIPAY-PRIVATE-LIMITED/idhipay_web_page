@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoPay form | IDHIPAY</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/autopay-app/tile.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ECEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/autopay-app/style.css">
+<script type="module" src="/autopay-app/team.mjs"></script>
+</head>
+<body class="ap">
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href="/autopay"><img class="tile" src="/autopay-app/tile.svg" width="38" height="38" alt=""><span>IDHIPAY <span class="ap-area">AutoPay</span></span></a>
+    <button class="ap-quiet" id="sign-out" type="button" hidden>Sign out</button>
+  </div>
+</header>
+<aside class="ap-mode" id="mode" aria-label="Notice" hidden></aside>
+<main class="wrap">
+  <noscript><p class="ap-loading">Turn on JavaScript in your browser to open this form.</p></noscript>
+  <p class="ap-loading" id="loading" role="status">Opening</p>
+
+  <section id="view-closed" class="ap-view" hidden>
+    <h1 class="ap-title" tabindex="-1">The form is not open</h1>
+    <p class="ap-lede" id="closed-text"></p>
+    <button class="btn" id="closed-retry" type="button">Try again</button>
+  </section>
+
+  <section id="view-signin" class="ap-view ap-split" hidden>
+    <div>
+      <h1 class="ap-title" tabindex="-1">Sign in to AutoPay</h1>
+      <p class="ap-lede">For the IDHIPAY onboarding team. Use the number and PIN your admin gave you.</p>
+    </div>
+    <form class="ap-card ap-stack" id="signin" novalidate>
+      <p class="ap-alert" role="alert" hidden></p>
+      <div class="ap-field">
+        <label for="login-phone">Your mobile number</label>
+        <div class="ap-phone"><span aria-hidden="true">+91</span><input id="login-phone" type="tel" inputmode="numeric" autocomplete="username" aria-describedby="login-phone-error"></div>
+        <p class="ap-error" id="login-phone-error"></p>
+      </div>
+      <div class="ap-field">
+        <label for="login-pin">6-digit PIN</label>
+        <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" aria-describedby="login-pin-error">
+        <p class="ap-error" id="login-pin-error"></p>
+      </div>
+      <button class="btn ap-wide" type="submit">Sign in</button>
+      <p class="ap-hint">Forgot your PIN? Ask your admin for a new one.</p>
+    </form>
+  </section>
+
+  <section id="view-form" class="ap-view" hidden>
+    <h1 class="ap-title" tabindex="-1">Set up AutoPay</h1>
+    <form class="ap-split" id="create" novalidate>
+      <div class="ap-stack">
+        <fieldset class="ap-field" id="planId">
+          <legend>What is the merchant paying for?</legend>
+          <div class="ap-options" id="plans"></div>
+          <p class="ap-error" id="planId-error"></p>
+        </fieldset>
+        <div class="ap-field">
+          <label for="business">Business name</label>
+          <input id="business" type="text" autocomplete="off" autocapitalize="words" maxlength="80" aria-describedby="business-error">
+          <p class="ap-error" id="business-error"></p>
+        </div>
+        <div class="ap-field">
+          <label for="phone">Merchant's mobile number</label>
+          <div class="ap-phone"><span aria-hidden="true">+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="off" aria-describedby="phone-error"></div>
+          <p class="ap-error" id="phone-error"></p>
+        </div>
+        <details class="ap-more" id="more">
+          <summary>Add email or merchant ID</summary>
+          <div class="ap-stack">
+            <div class="ap-field">
+              <label for="email">Merchant's email (optional)</label>
+              <input id="email" type="email" autocomplete="off" aria-describedby="email-error">
+              <p class="ap-error" id="email-error"></p>
+            </div>
+            <div class="ap-field">
+              <label for="merchantId">Merchant ID (optional)</label>
+              <input id="merchantId" type="text" autocomplete="off" maxlength="40" aria-describedby="merchantId-error">
+              <p class="ap-error" id="merchantId-error"></p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="ap-card ap-stack">
+        <h2 class="ap-h2">Tell the merchant</h2>
+        <p class="ap-hint" id="deal-empty">Choose a plan to see the amount and dates.</p>
+        <dl class="ap-terms" id="deal"></dl>
+        <p class="ap-hint" id="deal-cancel" hidden>They can pause or cancel any time in their UPI app.</p>
+        <p class="ap-alert" role="alert" hidden></p>
+        <button class="btn ap-wide" type="submit">Create AutoPay</button>
+      </div>
+    </form>
+    <section class="ap-recent" id="recent" hidden>
+      <h2 class="ap-h2">Your last 7 days</h2>
+      <ul class="ap-list" id="recent-list"></ul>
+    </section>
+  </section>
+
+  <section id="view-approve" class="ap-view" hidden>
+    <h1 class="ap-title" id="approve-title" tabindex="-1"></h1>
+    <div class="ap-split ap-split-plate">
+      <div class="ap-plate" id="plate">
+        <div class="ap-qr" id="qr" role="img" aria-label="QR code that opens the approval page"></div>
+        <svg class="ap-tick" viewBox="0 0 96 96" aria-hidden="true"><path d="M22 50l18 18 34-38"/></svg>
+        <p class="ap-plate-amount" id="plate-amount"></p>
+        <p class="ap-plate-plan" id="plate-plan"></p>
+      </div>
+      <div class="ap-stack">
+        <div>
+          <p class="ap-status" id="approve-status" role="status"></p>
+          <p class="ap-hint" id="approve-detail"></p>
+        </div>
+        <div class="ap-stack" id="approve-how">
+          <ol class="ap-steps">
+            <li>Open the camera on the merchant's phone and scan this code. Do not use a UPI app to scan.</li>
+            <li>On the page that opens, the merchant picks their UPI app.</li>
+            <li>They check the amount and approve with their UPI PIN.</li>
+          </ol>
+          <p class="ap-hint">Camera does not scan? Send the link.</p>
+          <div class="ap-actions">
+            <a class="btn" id="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <button class="btn btn-ghost" id="copy" type="button">Copy link</button>
+          </div>
+        </div>
+        <dl class="ap-terms" id="approve-terms"></dl>
+        <div class="ap-actions">
+          <button class="btn" id="retry" type="button" hidden>Try again</button>
+          <button class="ap-quiet" id="another" type="button">Set up another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoPay admin | IDHIPAY</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/autopay-app/tile.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ECEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/autopay-app/style.css">
+<script type="module" src="/autopay-app/admin.mjs"></script>
+</head>
+<body class="ap">
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href="/autopay-admin"><img class="tile" src="/autopay-app/tile.svg" width="38" height="38" alt=""><span>IDHIPAY <span class="ap-area"><span class="ap-roomy">AutoPay </span>admin</span></span></a>
+    <button class="ap-quiet" id="sign-out" type="button" hidden>Sign out</button>
+  </div>
+  <nav class="ap-tabs" id="tabs" aria-label="Admin" hidden>
+    <a href="#autopays">AutoPays</a>
+    <a href="#plans">Plans and dates</a>
+    <a href="#team">Team</a>
+  </nav>
+</header>
+<aside class="ap-mode" id="mode" aria-label="Notice" hidden></aside>
+<main class="wrap">
+  <noscript><p class="ap-loading">Turn on JavaScript in your browser to open the admin panel.</p></noscript>
+  <p class="ap-loading" id="loading" role="status">Opening</p>
+
+  <section id="view-closed" class="ap-view" hidden>
+    <h1 class="ap-title" tabindex="-1">Finish the setup</h1>
+    <p class="ap-lede" id="closed-text"></p>
+    <ol class="ap-todo" id="closed-steps"></ol>
+    <button class="btn" id="closed-retry" type="button">Check again</button>
+  </section>
+
+  <section id="view-signin" class="ap-view ap-split" hidden>
+    <div>
+      <h1 class="ap-title" tabindex="-1">AutoPay admin</h1>
+      <p class="ap-lede">Set the plans and payment dates, manage the team, and see every AutoPay.</p>
+    </div>
+    <form class="ap-card ap-stack" id="signin" novalidate>
+      <p class="ap-alert" role="alert" hidden></p>
+      <input class="sr-only" type="text" autocomplete="username" value="autopay-admin" tabindex="-1" aria-hidden="true" readonly>
+      <div class="ap-field">
+        <label for="password">Admin password</label>
+        <input id="password" type="password" autocomplete="current-password" aria-describedby="password-error">
+        <p class="ap-error" id="password-error"></p>
+      </div>
+      <button class="btn ap-wide" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <section id="view-autopays" class="ap-view" hidden>
+    <h1 class="ap-title" tabindex="-1">AutoPays</h1>
+    <div class="ap-card ap-ready" id="ready" hidden>
+      <h2 class="ap-h2">Before the team can start</h2>
+      <ol class="ap-todo" id="ready-steps"></ol>
+    </div>
+    <p class="ap-alert" id="list-error" role="alert" hidden></p>
+    <div id="list-area" hidden>
+      <p class="ap-lede" id="list-summary" role="status"></p>
+      <div class="ap-filters" id="list-filters">
+        <div class="ap-field">
+          <label for="find">Find</label>
+          <input id="find" type="search" autocomplete="off" placeholder="Business, merchant ID or team member">
+        </div>
+        <div class="ap-field">
+          <label for="only">Status</label>
+          <select id="only"></select>
+        </div>
+      </div>
+      <div class="ap-table-wrap" id="list-table" hidden>
+        <table class="ap-table">
+          <thead><tr><th scope="col">Business</th><th scope="col">Plan</th><th scope="col">Status</th><th scope="col">Paid so far</th><th scope="col">Set up</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="list-rows"></tbody>
+        </table>
+      </div>
+      <p class="ap-empty" id="list-empty" hidden></p>
+      <div class="ap-actions"><button class="btn btn-ghost" id="list-older" type="button" hidden>Show older</button></div>
+    </div>
+  </section>
+
+  <section id="view-plans" class="ap-view" hidden>
+    <h1 class="ap-title" tabindex="-1">Plans and dates</h1>
+    <p class="ap-lede">Changes apply to new AutoPays only. A merchant who has already approved keeps the same amount and dates.</p>
+    <form class="ap-split" id="settings" novalidate>
+      <div class="ap-stack ap-stack-wide">
+        <section>
+          <h2 class="ap-h2">Plans</h2>
+          <p class="ap-hint">The amount is taken every month, GST included. Only plans that are on show in the team's form.</p>
+          <div class="ap-plans" id="plan-rows"></div>
+          <p class="ap-error" id="plans-error"></p>
+          <button class="ap-quiet ap-add" id="add-plan" type="button">Add a plan</button>
+        </section>
+        <section class="ap-stack">
+          <h2 class="ap-h2">Payment dates</h2>
+          <fieldset class="ap-field" id="firstPayment">
+            <legend>First payment</legend>
+            <div class="ap-options">
+              <label class="ap-option"><input type="radio" name="firstPayment" value="next"><span><b>Next month</b><span>Nothing is taken on the day the merchant approves.</span></span></label>
+              <label class="ap-option"><input type="radio" name="firstPayment" value="now"><span><b>On approval</b><span>The merchant pays the first month while approving.</span></span></label>
+            </div>
+            <p class="ap-error" id="firstPayment-error"></p>
+          </fieldset>
+          <div class="ap-pair">
+            <div class="ap-field">
+              <label for="day">Payment date</label>
+              <select id="day" aria-describedby="day-error"></select>
+              <p class="ap-error" id="day-error"></p>
+            </div>
+            <div class="ap-field">
+              <label for="months">AutoPay runs for</label>
+              <select id="months" aria-describedby="months-error">
+                <option value="6">6 months</option>
+                <option value="12">1 year</option>
+                <option value="24">2 years</option>
+                <option value="36">3 years</option>
+                <option value="60">5 years</option>
+              </select>
+              <p class="ap-error" id="months-error"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="ap-card ap-stack ap-sticky">
+        <h2 class="ap-h2">If a merchant approves today</h2>
+        <dl class="ap-terms" id="example"></dl>
+        <p class="ap-hint" id="example-note"></p>
+        <p class="ap-alert" role="alert" hidden></p>
+        <button class="btn ap-wide" type="submit">Save changes</button>
+        <p class="ap-hint" id="saved" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-team" class="ap-view" hidden>
+    <h1 class="ap-title" tabindex="-1">Team</h1>
+    <p class="ap-lede">Only these people can open the AutoPay form, at <a href="/autopay" id="form-link">idhipay.com/autopay</a>.</p>
+    <div class="ap-split">
+      <div class="ap-stack">
+        <ul class="ap-list" id="people"></ul>
+        <p class="ap-empty" id="people-empty" hidden>Nobody is added yet. Add the first person to get their PIN.</p>
+      </div>
+      <div class="ap-stack">
+        <div class="ap-card ap-stack ap-pin" id="pin" tabindex="-1" hidden>
+          <h2 class="ap-h2" id="pin-title"></h2>
+          <p class="ap-pin-code" id="pin-code"></p>
+          <p class="ap-hint">Shown only this once. Send it to them now.</p>
+          <button class="btn ap-wide" id="pin-copy" type="button">Copy message with PIN</button>
+        </div>
+        <form class="ap-card ap-stack" id="add-person" novalidate>
+          <h2 class="ap-h2">Add a person</h2>
+          <p class="ap-alert" role="alert" hidden></p>
+          <div class="ap-field">
+            <label for="person-name">Name</label>
+            <input id="person-name" type="text" autocomplete="off" autocapitalize="words" maxlength="40" aria-describedby="person-name-error">
+            <p class="ap-error" id="person-name-error"></p>
+          </div>
+          <div class="ap-field">
+            <label for="person-phone">Mobile number</label>
+            <div class="ap-phone"><span aria-hidden="true">+91</span><input id="person-phone" type="tel" inputmode="numeric" autocomplete="off" aria-describedby="person-phone-error"></div>
+            <p class="ap-error" id="person-phone-error"></p>
+          </div>
+          <button class="btn ap-wide" type="submit">Add and get PIN</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
