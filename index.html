@@ -291,9 +291,35 @@ main,main section,.void-zone,.site-footer{position:relative}
   .mock-checkout{margin-left:0}
 }
 
+/* ============ AutoPay ============ */
+.autopay{padding:clamp(100px,11vw,150px) 0 clamp(80px,10vw,140px);background:var(--raised)}
+.autopay .h2{max-width:12em}
+.autopay-lede{margin-top:20px;max-width:34em;font-size:clamp(18px,1.5vw,21px);color:var(--text-2)}
+.autopay-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,96px);margin-top:clamp(36px,5vw,60px);align-items:start}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:var(--line)}
+.month{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(92px,8.6vw,122px);padding:clamp(12px,1.3vw,18px) clamp(12px,1.4vw,20px);background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:600;line-height:1.2;transition:background-color .35s ease,color .35s ease;transition-delay:calc(.45s + var(--i,0)*.11s)}
+.month .paid{margin-left:-5px;transition:opacity .35s ease;transition-delay:inherit}
+.month.approved{background:var(--void);color:var(--on-void)}
+.pin{display:flex;align-items:center;gap:6px;height:24px;clip-path:inset(0);transition:clip-path .5s steps(4)}
+.pin i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.months.wait .month:not(.approved){background:var(--raised);color:var(--text-2)}
+.months.wait .paid{opacity:0}
+.months.wait .pin{clip-path:inset(0 100% 0 0)}
+.year figcaption{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:15px;color:var(--text-2)}
+.key-approved{background:var(--void);box-shadow:0 0 0 1px var(--chip-ring)}
+.autopay-copy{padding-top:52px}
+.autopay-copy .facts{margin-top:0}
+.autopay-copy .facts li{text-wrap:balance}
+.autopay-copy .btn{margin-top:32px}
+.autopay-copy .fine{margin-top:20px;max-width:32em;font-size:14px;color:var(--text-2)}
+@media (max-width:900px){.autopay-grid{grid-template-columns:1fr}.autopay-copy{padding-top:0}}
+@media (max-width:480px){
+  .months{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px}
+}
+
 /* ============ Safety ============ */
 .safety{padding:0 0 clamp(90px,11vw,150px);background:var(--bg)}
-.safety-inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);padding-top:clamp(56px,7vw,90px);border-top:1px solid var(--line)}
+.safety-inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);padding-top:clamp(72px,9vw,120px)}
 .safety .h2{font-size:clamp(2rem,3.6vw,3.2rem)}
 .safety-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
 .safety-list svg{display:block;margin-bottom:18px}
@@ -626,6 +652,42 @@ main,main section,.void-zone,.site-footer{position:relative}
           </div>
           <h3>Checkout for your website</h3>
           <p>Add IDHIPAY checkout to your online store. Those payments show up in the same app as your counter sales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="autopay" id="autopay" aria-labelledby="autopay-title">
+    <div class="wrap">
+      <h2 class="h2" id="autopay-title">AutoPay for your IDHIPAY plan</h2>
+      <p class="autopay-lede">Approve once with your UPI PIN. After that, your monthly payment to IDHIPAY is made automatically, so there is no due date to remember.</p>
+      <div class="autopay-grid">
+        <figure class="year">
+          <p class="chart-title">A year with AutoPay</p>
+          <div class="months" role="img" aria-label="A calendar of twelve months. You approve AutoPay with your UPI PIN in January, and the payments from February to December are made automatically.">
+            <div class="month approved"><span>Jan</span><span class="pin"><i></i><i></i><i></i><i></i></span></div>
+            <div class="month" style="--i:1"><span>Feb</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:2"><span>Mar</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:3"><span>Apr</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:4"><span>May</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:5"><span>Jun</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:6"><span>Jul</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:7"><span>Aug</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:8"><span>Sep</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:9"><span>Oct</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:10"><span>Nov</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+            <div class="month" style="--i:11"><span>Dec</span><svg class="paid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg></div>
+          </div>
+          <figcaption><span><span class="key key-approved"></span>You approve with your UPI PIN</span><span><span class="key key-repay"></span>Paid automatically</span></figcaption>
+        </figure>
+        <div class="autopay-copy">
+          <ul class="facts">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Our team sets it up with you</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>You get a reminder before every payment</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Pause or cancel any time in your UPI app</li>
+          </ul>
+          <a class="btn" href="#start">Ask about AutoPay</a>
+          <p class="fine">IDHIPAY team: <a href="autopay.html">open the AutoPay form</a></p>
         </div>
       </div>
     </div>
@@ -2438,6 +2500,12 @@ if (hasGSAP) {
       scaleY: 0, ease: 'none', stagger: 0.06,
       scrollTrigger: { trigger: '.sales-chart', start: 'top 85%', end: 'center 60%', scrub: 0.5 },
     });
+  }
+  if (!reduced) {
+    // AutoPay: the PIN goes in once, then the rest of the year fills in by itself
+    const year = $('.months');
+    year.classList.add('wait');
+    ScrollTrigger.create({ trigger: year, start: 'top 72%', once: true, onEnter: () => year.classList.remove('wait') });
   }
   window.addEventListener('load', () => ScrollTrigger.refresh());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
