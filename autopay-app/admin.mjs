@@ -223,7 +223,7 @@ function drawList() {
     make('td', {}, pill(a.status)),
     make('td', {}, a.payments ? `${rupees(a.collected)} in ${a.payments} ${a.payments === 1 ? 'payment' : 'payments'}` : 'No payment yet'),
     make('td', {}, a.created ? shortDate(a.created) : '', make('span', {}, a.by ? ` by ${a.by}` : '')),
-    make('td', {}, ...(['active', 'paused'].includes(a.status) ? [make('button', { className: 'ap-quiet', type: 'button', 'data-danger': '', 'aria-label': `Stop AutoPay for ${a.business}`, onclick: e => press(e.currentTarget, () => stop(a)) }, 'Stop')] : []))))); 
+    make('td', {}, ...(['active', 'paused'].includes(a.status) ? [make('button', { className: 'ap-quiet', type: 'button', 'data-danger': '', 'aria-label': `Stop AutoPay for ${a.business}`, onclick: e => press(e.currentTarget, () => stop(a)) }, 'Stop')] : [])))));
 }
 async function stop(a) {
   const yes = await ask({
