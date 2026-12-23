@@ -63,8 +63,7 @@
 .ap-phone{position:relative}
 .ap-phone span{position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;font-size:18px;color:var(--text-2)}
 .ap .ap-phone input{padding-left:60px;font-variant-numeric:tabular-nums}
-.ap-pair{display:grid;gap:22px}
-@media (min-width:560px){.ap-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ap-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px}
 
 /* a group of choices reads as one control */
 .ap-options{border:1.5px solid var(--field-line);border-radius:18px;background:var(--raised);overflow:hidden}

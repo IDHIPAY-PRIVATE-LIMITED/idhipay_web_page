@@ -90,7 +90,7 @@ const readPlans = () => [...$('plan-rows').children].map(row => {
 });
 const readRules = () => ({ firstPayment: form.elements.firstPayment.value, day: Number($('day').value), months: Number($('months').value) });
 
-$('day').append(make('option', { value: 0 }, 'Same date as the approval'), ...Array.from({ length: 28 }, (_, i) => make('option', { value: i + 1 }, `${nth(i + 1)} of the month`)));
+$('day').append(make('option', { value: 0 }, 'Same as approval'), ...Array.from({ length: 28 }, (_, i) => make('option', { value: i + 1 }, `${nth(i + 1)} of the month`)));
 
 function fillSettings() {
   const { plans, rules } = state.settings;
